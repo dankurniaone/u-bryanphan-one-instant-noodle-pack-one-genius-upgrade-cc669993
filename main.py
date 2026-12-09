@@ -1,29 +1,15 @@
-#!/usr/bin/env python3
-"""One Instant Noodle Pack, One Genius Upgrade -- round 2.
-
-Writes one sentence to /output/entry.txt (or MAKEFUN_OUTPUT_DIR).
-Stdlib only, no network, no input files.
-"""
-
 import os
-import sys
+
+LINE = "Whisk a spoon of Kewpie mayo and a clove of crushed garlic into the hot broth, and the fifty-cent packet turns thick, creamy and garlicky like a midnight Tokyo ramen counter."
 
 
-LINE = (
-    "Fry the dry noodle block in its own seasoning oil for 60 seconds "
-    "before the water hits, and the flat packet comes out sizzling and "
-    "nutty, straight off a night-market cart."
-)
-
-
-def main() -> int:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
+def main():
+    assert 1 <= len(LINE) <= 180, "entry must be 1-180 chars"
+    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
-    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
